@@ -291,17 +291,39 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem
 
 /* Mobile */
 
-@media (max-width:900px){
+/* ===== Mobile only ===== */
+@media (max-width:700px){
+    body{ padding-inline:16px; }
 
-    .skills{
-        grid-template-columns:1fr;
+    .nav{ margin-left:0; }
+    .hero > :not(.reel){ margin-left:0; }
+    .reel{ margin-bottom:24px; }
+
+    section{ padding:40px 0; }
+    section::before{ left:0; right:0; }
+
+    /* project cards: one column */
+    .case{ padding:16px; }
+    .case.lead{
+        grid-template-columns:minmax(0,1fr);
+        gap:16px;
     }
+    .case.lead .slot{ order:-1; }  /* video on top */
+    .facts{ grid-template-columns:1fr; }
+    .facts dd{ margin-bottom:8px; }
 
-    .skill.gameplay{
-        grid-row:auto;
-    }
+    /* art: only rearranged on phones */
+    .art-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tile.environment{ grid-column:1 / -1; }
 
-    .skill-sidebar{
-        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    /* skills */
+    .skills{ grid-template-columns:minmax(0,1fr); gap:28px; }
+    .skill.gameplay{ margin-left:0; }
+    .gameplay .tags{ flex-direction:row; }
+    .skill-sidebar{ grid-template-columns:minmax(0,1fr); }
+
+    /* contact (overrides the inline style) */
+    #contact > div:not(.sec-head){
+        grid-template-columns:minmax(0,1fr) !important;
     }
 }
